@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Image Studio - Generate Amazing Images</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background-animation">
+    <div class="gradient-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+    </div>
+    <div class="grid-pattern"></div>
+  </div>
+
+  <div class="app">
+    <header>
+      <div class="logo-container">
+        <div class="logo-icon">✨</div>
+        <h1 class="logo">AI Image Studio</h1>
+      </div>
+      <p class="subtitle">Transform your ideas into stunning visuals</p>
+    </header>
+
+    <div class="main-container">
+      <div class="input-section">
+        <div class="prompt-container">
+          <label for="promptInput" class="prompt-label">Describe your vision</label>
+          <div class="prompt-wrapper">
+            <textarea 
+              id="promptInput" 
+              class="prompt-input" 
+              placeholder="A majestic dragon soaring over a mystical forest at sunset..."
+              rows="3"
+            ></textarea>
+            <div class="input-decorations">
+              <div class="sparkle sparkle-1">✦</div>
+              <div class="sparkle sparkle-2">✧</div>
+              <div class="sparkle sparkle-3">✦</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-group">
+            <label class="setting-label">Style</label>
+            <select id="styleSelect" class="setting-select">
+              <option value="realistic">Realistic</option>
+              <option value="artistic">Artistic</option>
+              <option value="anime">Anime</option>
+              <option value="abstract">Abstract</option>
+              <option value="vintage">Vintage</option>
+              <option value="cyberpunk">Cyberpunk</option>
+            </select>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">Size</label>
+            <select id="sizeSelect" class="setting-select">
+              <option value="square">Square (1:1)</option>
+              <option value="landscape">Landscape (16:9)</option>
+              <option value="portrait">Portrait (9:16)</option>
+              <option value="wide">Wide (21:9)</option>
+            </select>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">Quality</label>
+            <select id="qualitySelect" class="setting-select">
+              <option value="standard">Standard</option>
+              <option value="high">High Quality</option>
+              <option value="ultra">Ultra HD</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="generateBtn" class="generate-btn">
+          <span class="btn-text">Generate Image</span>
+          <div class="btn-glow"></div>
+          <div class="btn-particles">
+            <span class="particle"></span>
+            <span class="particle"></span>
+            <span class="particle"></span>
+          </div>
+        </button>
+      </div>
+
+      <div class="output-section">
+        <div class="generation-area" id="generationArea">
+          <div class="placeholder-state" id="placeholderState">
+            <div class="placeholder-icon">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21,15 16,10 5,21"/>
+              </svg>
+            </div>
+            <h3>Your creation will appear here</h3>
+            <p>Enter a prompt and click generate to start creating</p>
+          </div>
+
+          <div class="loading-state" id="loadingState">
+            <div class="loading-animation">
+              <div class="loading-orb"></div>
+              <div class="loading-rings">
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2"></div>
+                <div class="ring ring-3"></div>
+              </div>
+            </div>
+            <h3>Generating your masterpiece...</h3>
+            <p class="loading-text" id="loadingText">Initializing AI models...</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="result-container" id="resultContainer">
+            <div class="image-frame">
+              <img id="generatedImage" class="generated-image" alt="Generated image" />
+              <div class="image-overlay">
+                <button class="action-btn download-btn" id="downloadBtn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7,10 12,15 17,10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                </button>
+                <button class="action-btn share-btn" id="shareBtn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="18" cy="5" r="3"/>
+                    <circle cx="6" cy="12" r="3"/>
+                    <circle cx="18" cy="19" r="3"/>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                  </svg>
+                </button>
+                <button class="action-btn regenerate-btn" id="regenerateBtn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23,4 23,10 17,10"/>
+                    <polyline points="1,20 1,14 7,14"/>
+                    <path d="M20.49,9A9,9,0,0,0,5.64,5.64L1,10m22,4L18.36,18.36A9,9,0,0,1,3.51,15"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="result-info">
+              <h4>Generated Image</h4>
+              <p class="result-prompt" id="resultPrompt"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-section">
+      <h3 class="gallery-title">Recent Creations</h3>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Gallery items will be populated here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
